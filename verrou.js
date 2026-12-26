@@ -4,7 +4,7 @@ const page=(location.pathname.split('/').pop()||'index.html').replace('.html',''
 const te=new TextEncoder(),td=new TextDecoder();
 const b64=u=>btoa(String.fromCharCode(...u)),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const norme=m=>m.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase(); // majuscule automatique et espaces en trop : sans effet
-const base=()=>new Promise((o,n)=>{const r=indexedDB.open('arbre',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>o(r.result);r.onerror=()=>n(r.error)});
+const base=()=>new Promise((o,n)=>{const r=indexedDB.open(location.pathname.includes('/famille/')?'arbre-famille':'arbre',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>o(r.result);r.onerror=()=>n(r.error)});
 const tx=async(mode,f)=>{const d=await base();return new Promise((o,n)=>{const r=f(d.transaction('k',mode).objectStore('k'));r.onsuccess=()=>o(r.result);r.onerror=()=>n(r.error)})};
 const lire=()=>tx('readonly',s=>s.get('cle')).catch(()=>null);
 const garder=k=>tx('readwrite',s=>s.put(k,'cle')).catch(()=>{});
