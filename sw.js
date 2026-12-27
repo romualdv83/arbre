@@ -1,4 +1,4 @@
-const C='arbre-11.73-e4b544b8';
+const C='arbre-11.74-14b04c5b';
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(n=>n.startsWith('arbre-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','synthese.html','verrou.js','app.bin','cle.json','d/6d5ef7ee57ceeed3017e.bin','manifest.json','icon.png']))));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
